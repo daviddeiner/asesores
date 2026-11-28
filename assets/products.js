@@ -76,7 +76,7 @@
       accessoryRows.appendChild(entry);
       const nameInput = entry.querySelector('[data-accessory-name]');
       const incrementInput = entry.querySelector('[data-accessory-increase]');
-      nameInput.value = name;
+      nameInput.value = advisorUpper(name);
       incrementInput.value = String(increment);
       nameInput.addEventListener('change', () => {
         const match = row._accessoryOptions.find(item => item.nombre.toLowerCase() === nameInput.value.trim().toLowerCase());
@@ -110,11 +110,11 @@
       productResults.hidden = true;
       productSearch.setAttribute('aria-expanded', 'false');
       if (id === '__custom__') {
-        productSearch.value = 'Producto nuevo / personalizado';
+        productSearch.value = 'PRODUCTO NUEVO / PERSONALIZADO';
         productSelected.hidden = true;
       } else {
         const product = getCatalogProducts().find(item => String(item.id) === String(id));
-        productSearch.value = String(product?.nombre || label);
+        productSearch.value = advisorUpper(product?.nombre || label);
         productSelected.innerHTML = `<div class="admin-web-product-option">${thumb(product)}<span class="admin-web-product-option-text"><strong>${esc(product?.nombre || label)}</strong><small>${cop(orderCatalogPrice(product))}</small></span><span class="admin-web-product-check"><i class="fa-solid fa-check"></i></span></div>`;
         productSelected.hidden = false;
       }
@@ -181,7 +181,7 @@
       const accessoryOptions = normalizeVariantList(product.accesorios);
       const setList = (id, values) => {
         const list = row.querySelector(`#${CSS.escape(id)}`); if (!list) return;
-        list.innerHTML = values.map(item => `<option value="${esc(item.nombre)}"></option>`).join('');
+        list.innerHTML = values.map(item => `<option value="${esc(advisorUpper(item.nombre))}"></option>`).join('');
       };
       setList(datalistIds.talla, sizeOptions);
       setList(datalistIds.color, colorOptions);
@@ -189,8 +189,8 @@
       row._accessoryOptions = accessoryOptions;
       accessoryRows.replaceChildren();
       customName.classList.add('hidden');
-      customName.value = product.nombre || '';
-      row.dataset.productName = product.nombre || '';
+      customName.value = advisorUpper(product.nombre);
+      row.dataset.productName = advisorUpper(product.nombre);
       row.dataset.productRef = product.referencia || ''; dep.value=$('web-order-type').value==='ALQUILER'?Number(product.valor_deposito||0):0; dep.readOnly=true;
       [sizeInput, colorInput].forEach(input => input.value = '');
       manualIncrementInput.value = '0';
